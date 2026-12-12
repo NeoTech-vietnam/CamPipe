@@ -12,7 +12,8 @@ static Neo_StatusType create_result = NEO_OK;
 static Neo_StatusType join_result = NEO_OK;
 static unsigned creates, joins, steps, yields;
 static uint32 joined_timeout;
-const WifiMgr_ConfigType WifiMgr_Config = {"test", "", 6U, 1U, 20U};
+/* Designated fields: only channel and bandwidth are read by the backend. */
+const WifiMgr_ConfigType WifiMgr_Config = {.channel = 6U, .max_clients = 1U, .bandwidth_mhz = 20U};
 
 Neo_StatusType EbOs_TaskCreate(const EbOs_TaskConfigType *config, void *argument, EbOs_TaskType *out)
 {
